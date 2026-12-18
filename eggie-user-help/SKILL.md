@@ -22,6 +22,7 @@ their content.
 - Connect Claude Code: https://eggie.io/docs/agents/claude-code (how do I connect Claude Code to my kitchen on Cloud, Mac or Windows; where are the connection values)
 - Connect Codex: https://eggie.io/docs/agents/codex (how do I connect Codex to my kitchen on Cloud, Mac or Windows; where are the connection values)
 - Connect Cursor: https://eggie.io/docs/agents/cursor (how do I connect Cursor to my kitchen on Mac or Windows)
+- Connect Antigravity: https://eggie.io/docs/agents/antigravity (how do I connect Antigravity to my kitchen on Cloud, Mac or Windows; what goes in the SSH config file; why does it ask me to sign in with Google again)
 - Your first project: https://eggie.io/docs/first-project (how do I make a new project; what do I do with the prompt; how do I open what the agent built)
 - Start, stop and open: https://eggie.io/docs/projects/run (what does a project's state mean; how do I start, stop, restart or open it; what is its address; what if it does not start)
 - Add an existing project: https://eggie.io/docs/projects/import (how do I bring in a folder or a GitHub repository; what does Needs set-up mean; how do I switch agent)
