@@ -1,6 +1,6 @@
 # Eggie Skills
 
-Skills for coding agents — Claude Code, Codex, Cursor — that turn a plain-words
+Skills for coding agents — Claude Code, Codex, Cursor, Antigravity — that turn a plain-words
 idea into a running project: an interview, a stack choice, a plan, and the rules
 the agent follows while building.
 
