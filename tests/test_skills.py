@@ -98,3 +98,14 @@ def test_agents_template_leaves_room_under_its_limit():
     fixed = re.sub(r"<!--.*?-->\n?", "", template, flags=re.S).splitlines()
     assert len(fixed) >= 30, f"scanned {len(fixed)} lines of the template"
     assert len(fixed) <= limit * 0.65, f"{len(fixed)} fixed lines of a {limit}-line limit"
+
+
+def test_agents_template_sends_agents_to_folder_rules():
+    # Codex loads AGENTS.md only from the project root down to where it was
+    # started, never from the folders below: a folder's own rules are read by
+    # every agent only because the root file says to open them.
+    template = (_RULES / "assets" / "AGENTS.md").read_text()
+    layout = template.partition("## Layout\n")[2].partition("\n## ")[0]
+    said = re.sub(r"<!--.*?-->\n?", "", layout, flags=re.S)
+    assert said.strip(), "the template's Layout section has no text outside its hint"
+    assert "`AGENTS.md`" in said and "read" in said, said

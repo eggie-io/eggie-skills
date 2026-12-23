@@ -16,6 +16,7 @@ the same file. The project's documents live next to it:
 | File | Holds | Written by |
 |---|---|---|
 | `AGENTS.md` | how this project is worked on | this skill |
+| `<folder>/AGENTS.md` | what holds only inside that part of the project | this skill, and any session that learns it |
 | `CLAUDE.md` | `@AGENTS.md` | this skill |
 | `docs/brief.md` | what the owner asked for | `eggie-brainstorm`, or this skill when reconstructing |
 | `docs/stack.md` | what it is built with and why | `eggie-stack`, or this skill when detecting |
@@ -71,10 +72,33 @@ writing anything; the rules must describe this project, not a generic one.
      rather than copying it.
 5. Commit, if the repository is git: "Eggie: project notes and rules".
 
+## Rules at more than one level
+
+The root file is for what holds everywhere. What matters only inside one part of the project
+(a module of its own, a layer such as the data models or the drawing code, an outside
+service) goes in a short `AGENTS.md` in that part's folder. A session changing the menu page
+then does not read the rules of the payment module, and the one changing payments finds them
+where it works.
+
+- Write one when a part has rules of its own: a few conventions, or the first gotcha that
+  only bites inside it. A folder with nothing special gets none.
+- It holds the same kind of thing as the root file (conventions, gotchas, commands), about
+  that folder only, and nothing the root file already says. 60 lines at most; the same things
+  stay out of it.
+- Name it on that folder's line in the root file's *Layout* section (in an imported project
+  that kept its own `AGENTS.md`, inside the `eggie` block). Agents differ in what
+  they pick up by themselves (Codex reads only from the project root down to the folder it
+  was started in), so that line and the sentence under *Layout* are what make every agent
+  open it.
+- A new project starts with the root file alone. In an imported one, write these only for the
+  parts whose habits you found while exploring.
+
 ## Keep it small
 
 Both agents load `AGENTS.md` whole at the start of every session, before the owner's request.
 Every line is paid for in every session, and in a long file the rules that matter get skipped.
+Codex stops reading a project's instructions at 32 KiB, so the end of a longer file is never
+seen at all.
 
 A page the next session reads in a minute: under 120 lines. Framework documentation is not
 repeated; what is specific to this project is. If a section grows past ten lines, the extra
@@ -93,12 +117,14 @@ Past 200 lines the file is trimmed before any other work, in one commit of its o
    and when (git has it), the state of plans and tasks (`docs/plans/`), lists of files, routes,
    tables or settings the code already shows, text repeated from `docs/brief.md`,
    `docs/stack.md`, a recipe or a framework's documentation, and anything said twice.
-2. **Move** what is still needed but long (a deploy procedure, the quirks of an outside
-   service) to a file under `docs/`, and leave one line pointing at it.
+2. **Move** what concerns one part of the project to an `AGENTS.md` in that part's folder
+   (*Rules at more than one level*), and what is still needed but long (a deploy procedure,
+   a list of what is still open) to a file under `docs/`. Leave one line pointing at each.
 3. **Keep** every rule: a gotcha, a command or a decision stays, in a line or two.
 4. Replace the *Keeping this file current* section with the template's.
 5. Text that was in an imported project before Eggie (everything outside the `eggie` markers)
-   is not ours to cut. Leave it, and tell the owner once, in plain words, if it is long.
+   is not ours to cut. Leave it, and tell the owner once, in plain words, if it is long. A
+   block another tool keeps between its own markers (Next.js writes one) stays as it is.
 
 Then say in one sentence that the project's notes were tidied, and carry on with what the
 owner asked for.
@@ -114,3 +140,5 @@ owner asked for.
 - Writing rules and then not following them in the same session.
 - Using the file as a diary: what was built, fixed or decided today. Rules go here; history
   is in git.
+- Putting a module's rules in the root file. They go in that module's folder, with one line
+  in *Layout* pointing at them.

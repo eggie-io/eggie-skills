@@ -24,7 +24,9 @@ the way it is.
 
 ## Layout
 <!-- Five lines at most: where pages, data models, styles and tests live. Folders, not a
-list of files. -->
+list of files. A folder with rules of its own: "`src/payments/` — … Rules: `src/payments/AGENTS.md`". -->
+A folder that names an `AGENTS.md` of its own here: read that file before changing anything
+in the folder.
 
 ## Conventions of this stack
 <!-- Ten lines at most. Only what is not obvious from the framework's own docs: how
@@ -73,10 +75,11 @@ Every session reads this file whole before it starts, so it stays under 120 line
 - It holds what a session must know before touching the code. Learned something non-obvious
   about this project (a gotcha, a command, a decision)? Add it in a line or two, in the
   section it belongs to, and replace the line it makes out of date.
-- It does not hold what was built or fixed and when (git has that), the state of a plan
-  (`docs/plans/`), lists of files, routes, tables or settings the code already shows, or text
-  repeated from `docs/` or a framework's documentation.
-- A section past ten lines, or no room left: move the detail to a file under `docs/` and
-  leave a one-line pointer here. Make room before adding.
-- A part of the project with its own rules gets its own `AGENTS.md` in that folder.
+- It does not hold what was built or fixed and when (git has that), the state of a plan or
+  what is still open (`docs/`), lists of files, routes, tables or settings the code already
+  shows, or text repeated from `docs/` or a framework's documentation.
+- What matters only inside one folder (a module, a layer, an outside service) goes in a short
+  `AGENTS.md` in that folder, 60 lines at most, and that folder's line under *Layout* names it.
+- A section past ten lines, or no room left: move the detail to the folder it is about, or to
+  a file under `docs/`, and leave a one-line pointer here. Make room before adding.
 - A changed stack decision goes into `docs/stack.md`, with the reason.
