@@ -16,8 +16,8 @@ memory. The owner gets the URL and plain words at the end; only a `developer` (t
 `docs/brief.md` (a new project: its *First slice* section), `docs/specs/<date>-<slug>.md`
 (a change), or `docs/audit.md` (repairs: the findings the owner agreed to fix, handed over
 by `eggie-audit`). No brief, spec or findings → **use `eggie-brainstorm`** first. No
-`AGENTS.md`, or one longer than 200 lines (`wc -l AGENTS.md`; with `eggie` markers in it,
-only the lines between them) → **use `eggie-rules`** first.
+`AGENTS.md`, or one larger than 24 KB (`wc -c AGENTS.md`; with `eggie` markers in it,
+only what is between them) → **use `eggie-rules`** first.
 
 ## Write `docs/plans/<date>-<slug>.md`
 

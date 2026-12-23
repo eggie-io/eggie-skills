@@ -74,41 +74,31 @@ def test_audit_skill_names_no_stack():
 
 
 _RULES = ROOT / "eggie-rules"
-_LINE_LIMIT = re.compile(r"under (\d+) lines")
+_SIZE_LIMIT = re.compile(r"(\d+) KB")
 
 
 def test_agents_template_carries_its_own_size_limit():
     # Every session loads a project's AGENTS.md whole, and once the file exists
     # no session reads eggie-rules again: a limit stated only in the skill never
-    # reaches the sessions that add to the file, and it grows without end.
+    # reaches the sessions that add to the file, and it grows past what Codex reads.
     template = (_RULES / "assets" / "AGENTS.md").read_text()
     section = template.partition("## Keeping this file current\n")[2]
     assert section, "the template has no 'Keeping this file current' section"
-    in_file = _LINE_LIMIT.findall(section)
-    in_skill = _LINE_LIMIT.findall((_RULES / "SKILL.md").read_text())
+    in_file = _SIZE_LIMIT.findall(section)
+    in_skill = _SIZE_LIMIT.findall((_RULES / "SKILL.md").read_text())
     assert in_file and in_skill, f"limit missing: template {in_file}, skill {in_skill}"
     assert set(in_file) == set(in_skill), f"template says {in_file}, skill says {in_skill}"
-
-
-def test_agents_template_leaves_room_under_its_limit():
-    # The template is where every project's file starts. Its hint comments are
-    # deleted when it is filled; what is left must leave room for the project.
-    template = (_RULES / "assets" / "AGENTS.md").read_text()
-    limit = int(_LINE_LIMIT.search(template).group(1))
-    fixed = re.sub(r"<!--.*?-->\n?", "", template, flags=re.S).splitlines()
-    assert len(fixed) >= 30, f"scanned {len(fixed)} lines of the template"
-    assert len(fixed) <= limit * 0.6, f"{len(fixed)} fixed lines of a {limit}-line limit"
 
 
 def test_every_way_into_a_project_sends_a_long_file_to_be_trimmed():
     # A change reaches a project through setup, plan or a recipe; eggie-rules is
     # not read again once AGENTS.md exists. A check in one of them only leaves
     # the files that are already long untouched.
-    longer = re.compile(r"longer than (\d+) lines")
-    limits = set(longer.findall((_RULES / "SKILL.md").read_text()))
+    larger = re.compile(r"larger than (\d+) KB")
+    limits = set(larger.findall((_RULES / "SKILL.md").read_text()))
     assert len(limits) == 1, f"eggie-rules names {sorted(limits)}"
     # the number, how to count it, and where to go, in one sentence
-    sent_on = re.compile(r"longer than (\d+) lines\s+\(`wc -l AGENTS\.md`[^)]*\) → \*\*use\s+`eggie-rules`")
+    sent_on = re.compile(r"larger than (\d+) KB\s+\(`wc -c AGENTS\.md`[^)]*\) → \*\*use\s+`eggie-rules`")
     for name in ("eggie-setup", "eggie-plan", "eggie-recipe"):
         text = (ROOT / name / "SKILL.md").read_text()
         assert set(sent_on.findall(text)) == limits, f"{name}: {sent_on.findall(text)}"

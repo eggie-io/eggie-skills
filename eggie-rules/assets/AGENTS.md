@@ -1,8 +1,7 @@
 # <Project name>
 
 <!-- Fill every section from docs/brief.md and docs/stack.md. Remove a section that does not
-apply rather than leaving it empty. Delete these comments. A page, not a manual: the finished
-file stays under 120 lines. -->
+apply rather than leaving it empty. Delete these comments. A page, not a manual. -->
 
 ## What this is
 <!-- Two sentences: what it does and for whom. Point at the brief and the stack record;
@@ -23,13 +22,13 @@ services, the one-off commands it needs. -->
   change it on the kitchen.
 
 ## Layout
-<!-- Five lines at most: where pages, data models, styles and tests live. Folders, not a
+<!-- A few lines: where pages, data models, styles and tests live. Folders, not a
 list of files. A folder with rules of its own: "`src/payments/` — … Rules: `src/payments/AGENTS.md`". -->
 A folder that names an `AGENTS.md` of its own here: read that file before changing anything
 in the folder.
 
 ## Conventions of this stack
-<!-- Ten lines at most. Only what is not obvious from the framework's own docs: how
+<!-- Only what is not obvious from the framework's own docs: how
 migrations are made and committed, where a new page goes, the formatter if the framework ships
 one, how an admin user is created. The exact commands this project uses, not the whole recipe. -->
 
@@ -68,16 +67,16 @@ the result in one sentence): write `docs/specs/<date>-<slug>.md`, then `docs/pla
 then work the plan step by step. When in doubt, the larger size.
 
 ## Keeping this file current
-Every session reads this file whole before it starts, so it stays under 120 lines
-(`wc -l AGENTS.md`).
+Every session reads this file whole before it starts, so every line has to earn its place.
 - It holds what a session must know before touching the code. Learned something non-obvious
   about this project (a gotcha, a command, a decision)? Add it in a line or two, in the
   section it belongs to, and replace the line it makes out of date.
 - It does not hold what was built or fixed and when (git has that), the state of a plan or
   what is still open (`docs/`), lists of files, routes, tables or settings the code already
   shows, or text repeated from `docs/`, Eggie's own instructions or a framework's docs.
-- What matters only inside one folder (a module, a layer, an outside service) goes in a short
-  `AGENTS.md` in that folder, 60 lines at most, and that folder's line under *Layout* names it.
-- A section past ten lines, or no room left: move the detail to the folder it is about, or to
-  a file under `docs/`, and leave a one-line pointer here. Make room before adding.
+- What matters only inside one folder (a module, a layer, an outside service) goes in an
+  `AGENTS.md` in that folder, and that folder's line under *Layout* names it.
+- No fixed length: a big project needs more than a small one. A section that reads like a
+  manual moves to the folder it is about or to a file under `docs/`, with a one-line pointer
+  here. Past 24 KB (`wc -c AGENTS.md`) make room before adding: Codex stops reading at 32 KiB.
 - A changed stack decision goes into `docs/stack.md`, with the reason.
