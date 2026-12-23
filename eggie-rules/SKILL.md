@@ -25,9 +25,13 @@ the same file. The project's documents live next to it:
 
 ## Which path
 
+**Neither `AGENTS.md` nor `CLAUDE.md` has a *Keeping this file current* section** (Eggie has
+not written the rules yet) → *Existing project* below if the project already has code,
+otherwise *New project*.
 **`AGENTS.md` is longer than 200 lines** (`wc -l AGENTS.md`; in a file with `eggie` markers,
 only the lines between them) → *A file that has grown* below.
-**The project already has code** → *Existing project* below. Otherwise → *New project*.
+**Neither** → the rules are in place. Add only what is missing (the owner asked, or two
+sessions worked differently) and carry on with what the owner asked for.
 
 ## New project
 
@@ -67,13 +71,16 @@ writing anything; the rules must describe this project, not a generic one.
      `<!-- eggie:begin -->` and `<!-- eggie:end -->` holding only *Running it*, *Layout* (the
      template's sentence; a line is added for each folder that gets rules of its own),
      *Talking to the owner*, *Working on changes* and *Keeping this file current*. The markers
-     let the block be replaced later without touching the owner's text. That text is not ours
-     to cut and is not counted, so in the block *Keeping this file current* starts: "What
-     Eggie's sessions learn goes between the `eggie` markers, and that part stays under 120
-     lines (`sed -n '/eggie:begin/,/eggie:end/p' AGENTS.md | wc -l`)." The owner's text is
-     itself longer than 200 lines → say so once, now, in plain words, and shorten it only if
-     they agree. If a `CLAUDE.md` with content exists and no `AGENTS.md`, treat `CLAUDE.md`
-     as the source and create `AGENTS.md` with `@CLAUDE.md` instead.
+     let the block be replaced later without touching the owner's text.
+     - The owner's text is not ours to cut and is not counted. In the block, *Keeping this
+       file current* therefore starts: "What Eggie's sessions learn goes between the `eggie`
+       markers, and that part stays under 120 lines
+       (`sed -n '/^<!-- eggie:begin/,/^<!-- eggie:end/p' AGENTS.md | wc -l`)."
+     - Their text alone runs past 200 lines → say so once, now, in plain words, and shorten
+       it only if they agree.
+     - A `CLAUDE.md` with content and no `AGENTS.md` → `CLAUDE.md` is the source: the block
+       goes into it, the count above names it, and `AGENTS.md` is created holding
+       `@CLAUDE.md`.
    - a `CONTRIBUTING.md` says how tests and migrations run → point at it from *Conventions*
      rather than copying it.
 5. Commit, if the repository is git: "Eggie: project notes and rules".

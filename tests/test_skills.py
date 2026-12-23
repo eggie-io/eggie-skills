@@ -107,10 +107,11 @@ def test_every_way_into_a_project_sends_a_long_file_to_be_trimmed():
     longer = re.compile(r"longer than (\d+) lines")
     limits = set(longer.findall((_RULES / "SKILL.md").read_text()))
     assert len(limits) == 1, f"eggie-rules names {sorted(limits)}"
+    # the number, how to count it, and where to go, in one sentence
+    sent_on = re.compile(r"longer than (\d+) lines\s+\(`wc -l AGENTS\.md`[^)]*\) → \*\*use\s+`eggie-rules`")
     for name in ("eggie-setup", "eggie-plan", "eggie-recipe"):
         text = (ROOT / name / "SKILL.md").read_text()
-        assert set(longer.findall(text)) == limits, f"{name}: {longer.findall(text)}"
-        assert "wc -l AGENTS.md" in text, f"{name} does not say how to count"
+        assert set(sent_on.findall(text)) == limits, f"{name}: {sent_on.findall(text)}"
 
 
 def test_imported_block_holds_the_sections_its_rules_point_at():
@@ -119,11 +120,11 @@ def test_imported_block_holds_the_sections_its_rules_point_at():
     # the sentence that makes Codex open a folder's rules never reaches the file.
     template = (_RULES / "assets" / "AGENTS.md").read_text()
     keeping = template.partition("## Keeping this file current\n")[2]
-    named = set(re.findall(r"\*([A-Z][^*\n]+)\*", keeping))
+    named = set(re.findall(r"(?<!\*)\*([A-Z][^*\n]+)\*(?!\*)", keeping))
     assert "Layout" in named, f"sections named by the rules: {sorted(named)}"
     skill = (_RULES / "SKILL.md").read_text()
-    block = skill.partition("holding only")[2].partition("The markers")[0]
-    assert block, "eggie-rules no longer lists what the imported block holds"
+    block, end, _ = skill.partition("holding only")[2].partition("The markers")
+    assert block and end, "eggie-rules no longer lists what the imported block holds"
     for section in named:
         assert f"*{section}*" in block, f"the block leaves out {section}"
 
