@@ -1,6 +1,6 @@
 ---
 name: eggie-rules
-description: Use when a project in ~/projects has no AGENTS.md or CLAUDE.md, when an imported repository is about to be worked on for the first time, or right after the stack of a new project has been chosen — before the first line of code is written or changed in it. Also use when the owner asks to "set up rules" or "document the project", when two sessions have visibly worked differently on the same project, or when its AGENTS.md is larger than 24 KB.
+description: Use when a project in ~/projects has no AGENTS.md or CLAUDE.md, when an imported repository is about to be worked on for the first time, or right after the stack of a new project has been chosen — before the first line of code is written or changed in it. Also use when the owner asks to "set up rules" or "document the project", when two sessions have visibly worked differently on the same project, or when its AGENTS.md has grown past about 400 lines.
 ---
 
 # Writing the rules of the house
@@ -28,8 +28,8 @@ the same file. The project's documents live next to it:
 **Neither `AGENTS.md` nor `CLAUDE.md` has a *Keeping this file current* section** (Eggie has
 not written the rules yet) → *Existing project* below if the project already has code,
 otherwise *New project*.
-**`AGENTS.md` is larger than 24 KB** (`wc -c AGENTS.md`; in a file with `eggie` markers,
-only what is between them) → *A file that has grown* below.
+**`AGENTS.md` has grown past about 400 lines** (in a file with `eggie` markers, only the
+lines between them; `wc -l AGENTS.md` if you cannot tell) → *A file that has grown* below.
 **Neither** → the rules are in place. Add only what is missing (the owner asked, or two
 sessions worked differently) and carry on with what the owner asked for.
 
@@ -74,10 +74,10 @@ writing anything; the rules must describe this project, not a generic one.
      let the block be replaced later without touching the owner's text.
      - The owner's text is not ours to cut and is not counted. In the block, *Keeping this
        file current* therefore starts: "What Eggie's sessions learn goes between the `eggie`
-       markers; the text outside them is the owner's." The block's size is
-       `sed -n '/^<!-- eggie:begin/,/^<!-- eggie:end/p' AGENTS.md | wc -c`.
-     - Their text alone is larger than 24 KB → say so once, now, in plain words (Codex will
-       not read the end of it), and shorten it only if they agree.
+       markers, and that part stays short: usually 50 to 150 lines. The text outside them
+       is the owner's."
+     - Their text alone is far longer than that → say so once, now, in plain words, and
+       shorten it only if they agree.
      - A `CLAUDE.md` with content and no `AGENTS.md` → `CLAUDE.md` is the source: the block
        goes into it and `AGENTS.md` is created holding `@CLAUDE.md`.
    - a `CONTRIBUTING.md` says how tests and migrations run → point at it from *Conventions*
@@ -95,7 +95,8 @@ where it works.
 - Write one when a part has rules of its own: a few conventions, or the first gotcha that
   only bites inside it. A folder with nothing special gets none.
 - It holds the same kind of thing as the root file (conventions, gotchas, commands), about
-  that folder only, and nothing the root file already says. The same things stay out of it.
+  that folder only, and nothing the root file already says. Usually 30 to 100 lines; the same
+  things stay out of it.
 - Name it on that folder's line in the root file's *Layout* section (in an imported project
   that kept its own `AGENTS.md`, the *Layout* inside the `eggie` block). Agents differ in
   what they pick up by themselves (Codex reads only from the project root down to the folder
@@ -104,31 +105,29 @@ where it works.
 - A new project starts with the root file alone. In an imported one, write these only for the
   parts whose habits you found while exploring.
 
-## What belongs, not how long
+## Keep it small
 
 Both agents load `AGENTS.md` whole at the start of every session, before the owner's request.
-Every line is paid for in every session, and among history and lists the rules that matter
-get skipped.
+Every line is paid for in every session, and in a long file the rules that matter get skipped.
+Codex stops reading a project's instructions at 32 KiB, roughly 400 lines, so the end of a
+longer file is never seen at all.
 
-There is no fixed length. A small site fits a page; a big project with many parts may need a
-few hundred lines, and that is fine while each line is something a session must know before
-touching the code. Judge the content: framework documentation and Eggie's own instructions
-(how a project is run, the owner's level, secrets) are not repeated; what is specific to
-this project is. A section that has become a manual belongs in a file under `docs/` with a
-one-line pointer here.
-
-The one hard limit is Codex's: it stops reading instructions at 32 KiB, so the end of a
-longer file is never seen. 24 KB leaves room for Eggie's own instructions.
+A page the next session reads in a minute: usually 100 to 200 lines, up to about 300 in a big
+project with many parts. These are ranges, not limits: a file of rules a little over them is
+fine, a shorter one padded with history is not, and nobody counts lines before adding one.
+Framework documentation and Eggie's own instructions (how a project is run, the owner's
+level, secrets) are not repeated; what is specific to this project is. If a section outgrows
+the rest, the extra belongs in a file under `docs/` with a one-line pointer here.
 
 Later sessions read the file, not this skill. The template's *Keeping this file current*
-section is what carries these rules into the project: it goes into every `AGENTS.md` this
+section is what carries these ranges into the project: it goes into every `AGENTS.md` this
 skill writes, word for word (an imported project's block changes only its first sentence,
 see *Existing project*).
 
 ## A file that has grown
 
-Past 24 KB the file is trimmed before any other work, in one commit of its own ("Project
-rules trimmed"). The aim is a file of rules, not a number: stop when that is what is left.
+Past about 400 lines the file is trimmed before any other work, back into its usual range,
+in one commit of its own ("Project rules trimmed"):
 
 1. **Delete** what a session does not need before touching the code: what was built or fixed
    and when (git has it), the state of plans and tasks (`docs/plans/`), lists of files, routes,
