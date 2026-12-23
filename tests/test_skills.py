@@ -100,6 +100,34 @@ def test_agents_template_leaves_room_under_its_limit():
     assert len(fixed) <= limit * 0.65, f"{len(fixed)} fixed lines of a {limit}-line limit"
 
 
+def test_every_way_into_a_project_sends_a_long_file_to_be_trimmed():
+    # A change reaches a project through setup, plan or a recipe; eggie-rules is
+    # not read again once AGENTS.md exists. A check in one of them only leaves
+    # the files that are already long untouched.
+    longer = re.compile(r"longer than (\d+) lines")
+    limits = set(longer.findall((_RULES / "SKILL.md").read_text()))
+    assert len(limits) == 1, f"eggie-rules names {sorted(limits)}"
+    for name in ("eggie-setup", "eggie-plan", "eggie-recipe"):
+        text = (ROOT / name / "SKILL.md").read_text()
+        assert set(longer.findall(text)) == limits, f"{name}: {longer.findall(text)}"
+        assert "wc -l AGENTS.md" in text, f"{name} does not say how to count"
+
+
+def test_imported_block_holds_the_sections_its_rules_point_at():
+    # An imported project keeps its own AGENTS.md and gets only a block of ours.
+    # The block's rules name other sections; one left out of the block means
+    # the sentence that makes Codex open a folder's rules never reaches the file.
+    template = (_RULES / "assets" / "AGENTS.md").read_text()
+    keeping = template.partition("## Keeping this file current\n")[2]
+    named = set(re.findall(r"\*([A-Z][^*\n]+)\*", keeping))
+    assert "Layout" in named, f"sections named by the rules: {sorted(named)}"
+    skill = (_RULES / "SKILL.md").read_text()
+    block = skill.partition("holding only")[2].partition("The markers")[0]
+    assert block, "eggie-rules no longer lists what the imported block holds"
+    for section in named:
+        assert f"*{section}*" in block, f"the block leaves out {section}"
+
+
 def test_agents_template_sends_agents_to_folder_rules():
     # Codex loads AGENTS.md only from the project root down to where it was
     # started, never from the folders below: a folder's own rules are read by

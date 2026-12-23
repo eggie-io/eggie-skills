@@ -71,7 +71,8 @@ the result in one sentence): write `docs/specs/<date>-<slug>.md`, then `docs/pla
 then work the plan step by step. When in doubt, the larger size.
 
 ## Keeping this file current
-Every session reads this file whole before it starts, so it stays under 120 lines.
+Every session reads this file whole before it starts, so it stays under 120 lines
+(`wc -l AGENTS.md`).
 - It holds what a session must know before touching the code. Learned something non-obvious
   about this project (a gotcha, a command, a decision)? Add it in a line or two, in the
   section it belongs to, and replace the line it makes out of date.

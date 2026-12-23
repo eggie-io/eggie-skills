@@ -25,7 +25,8 @@ the same file. The project's documents live next to it:
 
 ## Which path
 
-**`AGENTS.md` is longer than 200 lines** → *A file that has grown* below.
+**`AGENTS.md` is longer than 200 lines** (`wc -l AGENTS.md`; in a file with `eggie` markers,
+only the lines between them) → *A file that has grown* below.
 **The project already has code** → *Existing project* below. Otherwise → *New project*.
 
 ## New project
@@ -63,11 +64,16 @@ writing anything; the rules must describe this project, not a generic one.
    - none exists → the template, filled from what you found; the *Conventions* section quotes
      the project's own commands (`make test`, its migration command), not the recipe's.
    - one exists (or a `CLAUDE.md` with content) → keep it whole and append a block between
-     `<!-- eggie:begin -->` and `<!-- eggie:end -->` holding only *Running it*, *Talking to
-     the owner*, *Working on changes* and *Keeping this file current*. The markers let the
-     block be replaced later without touching the owner's text. If a `CLAUDE.md` with content
-     exists and no `AGENTS.md`, treat `CLAUDE.md` as the source and create `AGENTS.md` with
-     `@CLAUDE.md` instead.
+     `<!-- eggie:begin -->` and `<!-- eggie:end -->` holding only *Running it*, *Layout* (the
+     template's sentence; a line is added for each folder that gets rules of its own),
+     *Talking to the owner*, *Working on changes* and *Keeping this file current*. The markers
+     let the block be replaced later without touching the owner's text. That text is not ours
+     to cut and is not counted, so in the block *Keeping this file current* starts: "What
+     Eggie's sessions learn goes between the `eggie` markers, and that part stays under 120
+     lines (`sed -n '/eggie:begin/,/eggie:end/p' AGENTS.md | wc -l`)." The owner's text is
+     itself longer than 200 lines → say so once, now, in plain words, and shorten it only if
+     they agree. If a `CLAUDE.md` with content exists and no `AGENTS.md`, treat `CLAUDE.md`
+     as the source and create `AGENTS.md` with `@CLAUDE.md` instead.
    - a `CONTRIBUTING.md` says how tests and migrations run → point at it from *Conventions*
      rather than copying it.
 5. Commit, if the repository is git: "Eggie: project notes and rules".
@@ -86,9 +92,9 @@ where it works.
   that folder only, and nothing the root file already says. 60 lines at most; the same things
   stay out of it.
 - Name it on that folder's line in the root file's *Layout* section (in an imported project
-  that kept its own `AGENTS.md`, inside the `eggie` block). Agents differ in what
-  they pick up by themselves (Codex reads only from the project root down to the folder it
-  was started in), so that line and the sentence under *Layout* are what make every agent
+  that kept its own `AGENTS.md`, the *Layout* inside the `eggie` block). Agents differ in
+  what they pick up by themselves (Codex reads only from the project root down to the folder
+  it was started in), so that line and the sentence under *Layout* are what make every agent
   open it.
 - A new project starts with the root file alone. In an imported one, write these only for the
   parts whose habits you found while exploring.
@@ -106,7 +112,8 @@ belongs in a file under `docs/` with a one-line pointer here.
 
 Later sessions read the file, not this skill. The template's *Keeping this file current*
 section is what carries these limits into the project: it goes into every `AGENTS.md` this
-skill writes, word for word.
+skill writes, word for word (an imported project's block changes only its first sentence,
+see *Existing project*).
 
 ## A file that has grown
 
@@ -121,10 +128,11 @@ Past 200 lines the file is trimmed before any other work, in one commit of its o
    (*Rules at more than one level*), and what is still needed but long (a deploy procedure,
    a list of what is still open) to a file under `docs/`. Leave one line pointing at each.
 3. **Keep** every rule: a gotcha, a command or a decision stays, in a line or two.
-4. Replace the *Keeping this file current* section with the template's.
+4. Replace the *Keeping this file current* section with the template's (in an `eggie` block:
+   the block's form of it, and add *Layout* if the block has none).
 5. Text that was in an imported project before Eggie (everything outside the `eggie` markers)
-   is not ours to cut. Leave it, and tell the owner once, in plain words, if it is long. A
-   block another tool keeps between its own markers (Next.js writes one) stays as it is.
+   is not ours to cut and is not counted. Leave it. A block another tool keeps between its
+   own markers (Next.js writes one) stays as it is.
 
 Then say in one sentence that the project's notes were tidied, and carry on with what the
 owner asked for.
