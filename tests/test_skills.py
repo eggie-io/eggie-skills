@@ -74,9 +74,9 @@ def test_audit_skill_names_no_stack():
 
 
 _RULES = ROOT / "eggie-rules"
-_RANGE = re.compile(r"(\d+) to (\d+)\s+lines")
-_BIG = re.compile(r"up to about (\d+)")
-_TRIM = re.compile(r"past about (\d+)\s+lines", re.I)
+_RANGE = re.compile(r"(\d+)\s+to\s+(\d+)\s+lines")
+_BIG = re.compile(r"up\s+to\s+about\s+(\d+)")
+_TRIM = re.compile(r"past\s+about\s+(\d+)\s+lines", re.I)
 
 
 def test_agents_template_carries_its_own_size_ranges():
@@ -112,7 +112,7 @@ def test_every_way_into_a_project_sends_a_long_file_to_be_trimmed():
     limits = set(_TRIM.findall((_RULES / "SKILL.md").read_text()))
     assert len(limits) == 1, f"eggie-rules names {sorted(limits)}"
     # the length and where to go, in one sentence
-    sent_on = re.compile(r"past about (\d+)\s+lines \([^)]*\) → \*\*use\s+`eggie-rules`")
+    sent_on = re.compile(r"past\s+about\s+(\d+)\s+lines\s+\([^)]*\)\s+→\s+\*\*use\s+`eggie-rules`")
     for name in ("eggie-setup", "eggie-plan", "eggie-recipe"):
         text = (ROOT / name / "SKILL.md").read_text()
         assert set(sent_on.findall(text)) == limits, f"{name}: {sent_on.findall(text)}"

@@ -29,7 +29,7 @@ the same file. The project's documents live next to it:
 not written the rules yet) → *Existing project* below if the project already has code,
 otherwise *New project*.
 **`AGENTS.md` has grown past about 400 lines** (in a file with `eggie` markers, only the
-lines between them; `wc -l AGENTS.md` if you cannot tell) → *A file that has grown* below.
+lines between them count) → *A file that has grown* below.
 **Neither** → the rules are in place. Add only what is missing (the owner asked, or two
 sessions worked differently) and carry on with what the owner asked for.
 
@@ -76,7 +76,7 @@ writing anything; the rules must describe this project, not a generic one.
        file current* therefore starts: "What Eggie's sessions learn goes between the `eggie`
        markers, and that part stays short: usually 50 to 150 lines. The text outside them
        is the owner's."
-     - Their text alone is far longer than that → say so once, now, in plain words, and
+     - Their text alone runs past about 400 lines → say so once, now, in plain words, and
        shorten it only if they agree.
      - A `CLAUDE.md` with content and no `AGENTS.md` → `CLAUDE.md` is the source: the block
        goes into it and `AGENTS.md` is created holding `@CLAUDE.md`.

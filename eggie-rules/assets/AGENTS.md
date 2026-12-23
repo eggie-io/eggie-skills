@@ -79,6 +79,6 @@ lines, up to about 300 in a big project with many parts.
 - What matters only inside one folder (a module, a layer, an outside service) goes in a short
   `AGENTS.md` in that folder, usually 30 to 100 lines, and that folder's line under *Layout*
   names it.
-- A section that outgrows the rest, or the file well past its usual length: move the detail
-  to the folder it is about, or to a file under `docs/`, and leave a one-line pointer here.
+- Well past the usual length, or one section outgrowing the rest: move the detail to the
+  folder it is about, or to a file under `docs/`, and leave a one-line pointer here.
 - A changed stack decision goes into `docs/stack.md`, with the reason.
