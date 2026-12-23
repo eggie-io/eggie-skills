@@ -1,6 +1,6 @@
 ---
 name: eggie-rules
-description: Use when a project in ~/projects has no AGENTS.md or CLAUDE.md, when an imported repository is about to be worked on for the first time, or right after the stack of a new project has been chosen — before the first line of code is written or changed in it. Also use when the owner asks to "set up rules", "document the project", or when two sessions have visibly worked differently on the same project.
+description: Use when a project in ~/projects has no AGENTS.md or CLAUDE.md, when an imported repository is about to be worked on for the first time, or right after the stack of a new project has been chosen — before the first line of code is written or changed in it. Also use when the owner asks to "set up rules" or "document the project", when two sessions have visibly worked differently on the same project, or when its AGENTS.md is longer than 200 lines.
 ---
 
 # Writing the rules of the house
@@ -24,6 +24,7 @@ the same file. The project's documents live next to it:
 
 ## Which path
 
+**`AGENTS.md` is longer than 200 lines** → *A file that has grown* below.
 **The project already has code** → *Existing project* below. Otherwise → *New project*.
 
 ## New project
@@ -33,8 +34,9 @@ the same file. The project's documents live next to it:
 
 1. Copy `assets/AGENTS.md` to the project root and fill every section from the brief, the
    stack record and the recipe `eggie-stack` used: the exact run, migration and admin-user
-   commands, the folder layout the scaffold produced. Remove sections that do not apply and
-   every `<!-- … -->` hint.
+   commands, the folder layout the scaffold produced. Take only what this project uses, and
+   point at the brief and the stack record instead of repeating them. Remove sections that do
+   not apply and every `<!-- … -->` hint.
 2. Write `CLAUDE.md` containing exactly `@AGENTS.md`.
 3. `git init` if the folder is not a repository; write `.gitignore` from the recipe; commit
    everything so far as "Project set up: <stack in three words>".
@@ -71,9 +73,35 @@ writing anything; the rules must describe this project, not a generic one.
 
 ## Keep it small
 
-A page the next session reads in a minute. Framework documentation is not repeated; what is
-specific to this project is. If a section grows past ten lines, the extra belongs in a file
-under `docs/` with a one-line pointer here.
+Both agents load `AGENTS.md` whole at the start of every session, before the owner's request.
+Every line is paid for in every session, and in a long file the rules that matter get skipped.
+
+A page the next session reads in a minute: under 120 lines. Framework documentation is not
+repeated; what is specific to this project is. If a section grows past ten lines, the extra
+belongs in a file under `docs/` with a one-line pointer here.
+
+Later sessions read the file, not this skill. The template's *Keeping this file current*
+section is what carries these limits into the project: it goes into every `AGENTS.md` this
+skill writes, word for word.
+
+## A file that has grown
+
+Past 200 lines the file is trimmed before any other work, in one commit of its own
+("Project rules trimmed"):
+
+1. **Delete** what a session does not need before touching the code: what was built or fixed
+   and when (git has it), the state of plans and tasks (`docs/plans/`), lists of files, routes,
+   tables or settings the code already shows, text repeated from `docs/brief.md`,
+   `docs/stack.md`, a recipe or a framework's documentation, and anything said twice.
+2. **Move** what is still needed but long (a deploy procedure, the quirks of an outside
+   service) to a file under `docs/`, and leave one line pointing at it.
+3. **Keep** every rule: a gotcha, a command or a decision stays, in a line or two.
+4. Replace the *Keeping this file current* section with the template's.
+5. Text that was in an imported project before Eggie (everything outside the `eggie` markers)
+   is not ours to cut. Leave it, and tell the owner once, in plain words, if it is long.
+
+Then say in one sentence that the project's notes were tidied, and carry on with what the
+owner asked for.
 
 ## Common mistakes
 
@@ -84,3 +112,5 @@ under `docs/` with a one-line pointer here.
   previous developer's text stays; ours goes in the marked block.
 - Writing the brief for an imported project without saying it back to the owner first.
 - Writing rules and then not following them in the same session.
+- Using the file as a diary: what was built, fixed or decided today. Rules go here; history
+  is in git.
