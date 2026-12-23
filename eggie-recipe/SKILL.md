@@ -27,6 +27,6 @@ level `~/.eggie/owner.md` names.
    changing a project the owner already has. Run a recipe's scripts only as `RECIPE.md` says.
 7. **Never edit anything under `~/projects/.recipes/`.** Work in the project's own folder.
 8. **When it is done**, the project's `AGENTS.md` is the rulebook for every later change. Give
-   the owner the URL, after opening it yourself. Then, an `AGENTS.md` longer than 200 lines
-   (`wc -l AGENTS.md`; with `eggie` markers in it, only the lines between them) → **use
-   `eggie-rules`**, which trims it.
+   the owner the URL, after opening it yourself. Then, an `AGENTS.md` grown past about 400
+   lines (with `eggie` markers in it, only the lines between them) → **use `eggie-rules`**,
+   which trims it.
