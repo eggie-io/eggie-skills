@@ -97,7 +97,7 @@ def test_agents_template_leaves_room_under_its_limit():
     limit = int(_LINE_LIMIT.search(template).group(1))
     fixed = re.sub(r"<!--.*?-->\n?", "", template, flags=re.S).splitlines()
     assert len(fixed) >= 30, f"scanned {len(fixed)} lines of the template"
-    assert len(fixed) <= limit * 0.65, f"{len(fixed)} fixed lines of a {limit}-line limit"
+    assert len(fixed) <= limit * 0.6, f"{len(fixed)} fixed lines of a {limit}-line limit"
 
 
 def test_every_way_into_a_project_sends_a_long_file_to_be_trimmed():

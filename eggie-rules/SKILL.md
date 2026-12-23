@@ -113,8 +113,9 @@ Every line is paid for in every session, and in a long file the rules that matte
 Codex stops reading a project's instructions at 32 KiB, so the end of a longer file is never
 seen at all.
 
-A page the next session reads in a minute: under 120 lines. Framework documentation is not
-repeated; what is specific to this project is. If a section grows past ten lines, the extra
+A page the next session reads in a minute: under 120 lines. Framework documentation and
+Eggie's own instructions (how a project is run, the owner's level, secrets) are not repeated;
+what is specific to this project is. If a section grows past ten lines, the extra
 belongs in a file under `docs/` with a one-line pointer here.
 
 Later sessions read the file, not this skill. The template's *Keeping this file current*
@@ -130,7 +131,8 @@ Past 200 lines the file is trimmed before any other work, in one commit of its o
 1. **Delete** what a session does not need before touching the code: what was built or fixed
    and when (git has it), the state of plans and tasks (`docs/plans/`), lists of files, routes,
    tables or settings the code already shows, text repeated from `docs/brief.md`,
-   `docs/stack.md`, a recipe or a framework's documentation, and anything said twice.
+   `docs/stack.md`, a recipe, Eggie's own instructions or a framework's documentation, and
+   anything said twice.
 2. **Move** what concerns one part of the project to an `AGENTS.md` in that part's folder
    (*Rules at more than one level*), and what is still needed but long (a deploy procedure,
    a list of what is still open) to a file under `docs/`. Leave one line pointing at each.

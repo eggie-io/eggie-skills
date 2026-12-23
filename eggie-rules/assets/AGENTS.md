@@ -11,12 +11,12 @@ do not repeat them. -->
 the way it is.
 
 ## Running it
-- `eggie up` starts it and prints the URL. `eggie status` shows what is running,
-  `eggie logs` shows why something is not.
-- Never `docker compose up` directly: the project gets no URL that way.
+<!-- How Eggie runs a project (`eggie up`, `eggie status`, `eggie logs`) is in Eggie's own
+instructions, which every session has: do not repeat it. Add this project's own: its
+services, the one-off commands it needs. -->
 - Language tools run inside the containers: `docker compose run --rm <service> <command>`.
   Nothing is installed on the VM.
-- `.eggie/overlay.yml` is generated; never edit it. `.eggie/project.yml` is ours.
+- `.eggie/project.yml` is ours to edit.
 - Public, live, production: the owner pushes it to a cloud kitchen with **Push to Kitchen** in
   the Eggie app; no other hosting unless they ask. Secret values stay behind and are entered
   on the kitchen. A new push replaces the kitchen's files and data, so once it holds real data,
@@ -49,11 +49,8 @@ Only for edge cases, workarounds and logic that is not obvious from the code. Tw
 lines beat a paragraph. Never restate what the code says.
 
 ## Talking to the owner
-- At the level `~/.eggie/owner.md` names (no file or level: `just-results`): below
-  `developer`, plain words and no technical questions — decide yourself and say what you decided.
 - One question per message when something only they can answer.
-- Always give the URL. Before saying something works, open it:
-  `curl -s -o /dev/null -w '%{http_code}\n' <url>`.
+- Before saying something works, open it: `curl -s -o /dev/null -w '%{http_code}\n' <url>`.
 - Say plainly when something failed or was skipped.
 
 ## Git
@@ -78,7 +75,7 @@ Every session reads this file whole before it starts, so it stays under 120 line
   section it belongs to, and replace the line it makes out of date.
 - It does not hold what was built or fixed and when (git has that), the state of a plan or
   what is still open (`docs/`), lists of files, routes, tables or settings the code already
-  shows, or text repeated from `docs/` or a framework's documentation.
+  shows, or text repeated from `docs/`, Eggie's own instructions or a framework's docs.
 - What matters only inside one folder (a module, a layer, an outside service) goes in a short
   `AGENTS.md` in that folder, 60 lines at most, and that folder's line under *Layout* names it.
 - A section past ten lines, or no room left: move the detail to the folder it is about, or to
