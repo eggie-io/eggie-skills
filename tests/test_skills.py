@@ -71,3 +71,70 @@ def test_audit_skill_names_no_stack():
         text = path.read_text().lower()
         for name in names:
             assert not re.search(rf"\b{name}\b", text), f"{path.relative_to(ROOT)} names {name}"
+
+
+_RULES = ROOT / "eggie-rules"
+_LINE_LIMIT = re.compile(r"under (\d+) lines")
+
+
+def test_agents_template_carries_its_own_size_limit():
+    # Every session loads a project's AGENTS.md whole, and once the file exists
+    # no session reads eggie-rules again: a limit stated only in the skill never
+    # reaches the sessions that add to the file, and it grows without end.
+    template = (_RULES / "assets" / "AGENTS.md").read_text()
+    section = template.partition("## Keeping this file current\n")[2]
+    assert section, "the template has no 'Keeping this file current' section"
+    in_file = _LINE_LIMIT.findall(section)
+    in_skill = _LINE_LIMIT.findall((_RULES / "SKILL.md").read_text())
+    assert in_file and in_skill, f"limit missing: template {in_file}, skill {in_skill}"
+    assert set(in_file) == set(in_skill), f"template says {in_file}, skill says {in_skill}"
+
+
+def test_agents_template_leaves_room_under_its_limit():
+    # The template is where every project's file starts. Its hint comments are
+    # deleted when it is filled; what is left must leave room for the project.
+    template = (_RULES / "assets" / "AGENTS.md").read_text()
+    limit = int(_LINE_LIMIT.search(template).group(1))
+    fixed = re.sub(r"<!--.*?-->\n?", "", template, flags=re.S).splitlines()
+    assert len(fixed) >= 30, f"scanned {len(fixed)} lines of the template"
+    assert len(fixed) <= limit * 0.6, f"{len(fixed)} fixed lines of a {limit}-line limit"
+
+
+def test_every_way_into_a_project_sends_a_long_file_to_be_trimmed():
+    # A change reaches a project through setup, plan or a recipe; eggie-rules is
+    # not read again once AGENTS.md exists. A check in one of them only leaves
+    # the files that are already long untouched.
+    longer = re.compile(r"longer than (\d+) lines")
+    limits = set(longer.findall((_RULES / "SKILL.md").read_text()))
+    assert len(limits) == 1, f"eggie-rules names {sorted(limits)}"
+    # the number, how to count it, and where to go, in one sentence
+    sent_on = re.compile(r"longer than (\d+) lines\s+\(`wc -l AGENTS\.md`[^)]*\) → \*\*use\s+`eggie-rules`")
+    for name in ("eggie-setup", "eggie-plan", "eggie-recipe"):
+        text = (ROOT / name / "SKILL.md").read_text()
+        assert set(sent_on.findall(text)) == limits, f"{name}: {sent_on.findall(text)}"
+
+
+def test_imported_block_holds_the_sections_its_rules_point_at():
+    # An imported project keeps its own AGENTS.md and gets only a block of ours.
+    # The block's rules name other sections; one left out of the block means
+    # the sentence that makes Codex open a folder's rules never reaches the file.
+    template = (_RULES / "assets" / "AGENTS.md").read_text()
+    keeping = template.partition("## Keeping this file current\n")[2]
+    named = set(re.findall(r"(?<!\*)\*([A-Z][^*\n]+)\*(?!\*)", keeping))
+    assert "Layout" in named, f"sections named by the rules: {sorted(named)}"
+    skill = (_RULES / "SKILL.md").read_text()
+    block, end, _ = skill.partition("holding only")[2].partition("The markers")
+    assert block and end, "eggie-rules no longer lists what the imported block holds"
+    for section in named:
+        assert f"*{section}*" in block, f"the block leaves out {section}"
+
+
+def test_agents_template_sends_agents_to_folder_rules():
+    # Codex loads AGENTS.md only from the project root down to where it was
+    # started, never from the folders below: a folder's own rules are read by
+    # every agent only because the root file says to open them.
+    template = (_RULES / "assets" / "AGENTS.md").read_text()
+    layout = template.partition("## Layout\n")[2].partition("\n## ")[0]
+    said = re.sub(r"<!--.*?-->\n?", "", layout, flags=re.S)
+    assert said.strip(), "the template's Layout section has no text outside its hint"
+    assert "`AGENTS.md`" in said and "read" in said, said

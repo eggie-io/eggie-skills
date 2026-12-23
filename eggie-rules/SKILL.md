@@ -1,6 +1,6 @@
 ---
 name: eggie-rules
-description: Use when a project in ~/projects has no AGENTS.md or CLAUDE.md, when an imported repository is about to be worked on for the first time, or right after the stack of a new project has been chosen — before the first line of code is written or changed in it. Also use when the owner asks to "set up rules", "document the project", or when two sessions have visibly worked differently on the same project.
+description: Use when a project in ~/projects has no AGENTS.md or CLAUDE.md, when an imported repository is about to be worked on for the first time, or right after the stack of a new project has been chosen — before the first line of code is written or changed in it. Also use when the owner asks to "set up rules" or "document the project", when two sessions have visibly worked differently on the same project, or when its AGENTS.md is longer than 200 lines.
 ---
 
 # Writing the rules of the house
@@ -16,6 +16,7 @@ the same file. The project's documents live next to it:
 | File | Holds | Written by |
 |---|---|---|
 | `AGENTS.md` | how this project is worked on | this skill |
+| `<folder>/AGENTS.md` | what holds only inside that part of the project | this skill, and any session that learns it |
 | `CLAUDE.md` | `@AGENTS.md` | this skill |
 | `docs/brief.md` | what the owner asked for | `eggie-brainstorm`, or this skill when reconstructing |
 | `docs/stack.md` | what it is built with and why | `eggie-stack`, or this skill when detecting |
@@ -24,7 +25,13 @@ the same file. The project's documents live next to it:
 
 ## Which path
 
-**The project already has code** → *Existing project* below. Otherwise → *New project*.
+**Neither `AGENTS.md` nor `CLAUDE.md` has a *Keeping this file current* section** (Eggie has
+not written the rules yet) → *Existing project* below if the project already has code,
+otherwise *New project*.
+**`AGENTS.md` is longer than 200 lines** (`wc -l AGENTS.md`; in a file with `eggie` markers,
+only the lines between them) → *A file that has grown* below.
+**Neither** → the rules are in place. Add only what is missing (the owner asked, or two
+sessions worked differently) and carry on with what the owner asked for.
 
 ## New project
 
@@ -33,8 +40,9 @@ the same file. The project's documents live next to it:
 
 1. Copy `assets/AGENTS.md` to the project root and fill every section from the brief, the
    stack record and the recipe `eggie-stack` used: the exact run, migration and admin-user
-   commands, the folder layout the scaffold produced. Remove sections that do not apply and
-   every `<!-- … -->` hint.
+   commands, the folder layout the scaffold produced. Take only what this project uses, and
+   point at the brief and the stack record instead of repeating them. Remove sections that do
+   not apply and every `<!-- … -->` hint.
 2. Write `CLAUDE.md` containing exactly `@AGENTS.md`.
 3. `git init` if the folder is not a repository; write `.gitignore` from the recipe; commit
    everything so far as "Project set up: <stack in three words>".
@@ -60,20 +68,83 @@ writing anything; the rules must describe this project, not a generic one.
    - none exists → the template, filled from what you found; the *Conventions* section quotes
      the project's own commands (`make test`, its migration command), not the recipe's.
    - one exists (or a `CLAUDE.md` with content) → keep it whole and append a block between
-     `<!-- eggie:begin -->` and `<!-- eggie:end -->` holding only *Running it*, *Talking to
-     the owner*, *Working on changes* and *Keeping this file current*. The markers let the
-     block be replaced later without touching the owner's text. If a `CLAUDE.md` with content
-     exists and no `AGENTS.md`, treat `CLAUDE.md` as the source and create `AGENTS.md` with
-     `@CLAUDE.md` instead.
+     `<!-- eggie:begin -->` and `<!-- eggie:end -->` holding only *Running it*, *Layout* (the
+     template's sentence; a line is added for each folder that gets rules of its own),
+     *Talking to the owner*, *Working on changes* and *Keeping this file current*. The markers
+     let the block be replaced later without touching the owner's text.
+     - The owner's text is not ours to cut and is not counted. In the block, *Keeping this
+       file current* therefore starts: "What Eggie's sessions learn goes between the `eggie`
+       markers, and that part stays under 120 lines
+       (`sed -n '/^<!-- eggie:begin/,/^<!-- eggie:end/p' AGENTS.md | wc -l`)."
+     - Their text alone runs past 200 lines → say so once, now, in plain words, and shorten
+       it only if they agree.
+     - A `CLAUDE.md` with content and no `AGENTS.md` → `CLAUDE.md` is the source: the block
+       goes into it, the count above names it, and `AGENTS.md` is created holding
+       `@CLAUDE.md`.
    - a `CONTRIBUTING.md` says how tests and migrations run → point at it from *Conventions*
      rather than copying it.
 5. Commit, if the repository is git: "Eggie: project notes and rules".
 
+## Rules at more than one level
+
+The root file is for what holds everywhere. What matters only inside one part of the project
+(a module of its own, a layer such as the data models or the drawing code, an outside
+service) goes in a short `AGENTS.md` in that part's folder. A session changing the menu page
+then does not read the rules of the payment module, and the one changing payments finds them
+where it works.
+
+- Write one when a part has rules of its own: a few conventions, or the first gotcha that
+  only bites inside it. A folder with nothing special gets none.
+- It holds the same kind of thing as the root file (conventions, gotchas, commands), about
+  that folder only, and nothing the root file already says. 60 lines at most; the same things
+  stay out of it.
+- Name it on that folder's line in the root file's *Layout* section (in an imported project
+  that kept its own `AGENTS.md`, the *Layout* inside the `eggie` block). Agents differ in
+  what they pick up by themselves (Codex reads only from the project root down to the folder
+  it was started in), so that line and the sentence under *Layout* are what make every agent
+  open it.
+- A new project starts with the root file alone. In an imported one, write these only for the
+  parts whose habits you found while exploring.
+
 ## Keep it small
 
-A page the next session reads in a minute. Framework documentation is not repeated; what is
-specific to this project is. If a section grows past ten lines, the extra belongs in a file
-under `docs/` with a one-line pointer here.
+Both agents load `AGENTS.md` whole at the start of every session, before the owner's request.
+Every line is paid for in every session, and in a long file the rules that matter get skipped.
+Codex stops reading a project's instructions at 32 KiB, so the end of a longer file is never
+seen at all.
+
+A page the next session reads in a minute: under 120 lines. Framework documentation and
+Eggie's own instructions (how a project is run, the owner's level, secrets) are not repeated;
+what is specific to this project is. If a section grows past ten lines, the extra
+belongs in a file under `docs/` with a one-line pointer here.
+
+Later sessions read the file, not this skill. The template's *Keeping this file current*
+section is what carries these limits into the project: it goes into every `AGENTS.md` this
+skill writes, word for word (an imported project's block changes only its first sentence,
+see *Existing project*).
+
+## A file that has grown
+
+Past 200 lines the file is trimmed before any other work, in one commit of its own
+("Project rules trimmed"):
+
+1. **Delete** what a session does not need before touching the code: what was built or fixed
+   and when (git has it), the state of plans and tasks (`docs/plans/`), lists of files, routes,
+   tables or settings the code already shows, text repeated from `docs/brief.md`,
+   `docs/stack.md`, a recipe, Eggie's own instructions or a framework's documentation, and
+   anything said twice.
+2. **Move** what concerns one part of the project to an `AGENTS.md` in that part's folder
+   (*Rules at more than one level*), and what is still needed but long (a deploy procedure,
+   a list of what is still open) to a file under `docs/`. Leave one line pointing at each.
+3. **Keep** every rule: a gotcha, a command or a decision stays, in a line or two.
+4. Replace the *Keeping this file current* section with the template's (in an `eggie` block:
+   the block's form of it, and add *Layout* if the block has none).
+5. Text that was in an imported project before Eggie (everything outside the `eggie` markers)
+   is not ours to cut and is not counted. Leave it. A block another tool keeps between its
+   own markers (Next.js writes one) stays as it is.
+
+Then say in one sentence that the project's notes were tidied, and carry on with what the
+owner asked for.
 
 ## Common mistakes
 
@@ -84,3 +155,7 @@ under `docs/` with a one-line pointer here.
   previous developer's text stays; ours goes in the marked block.
 - Writing the brief for an imported project without saying it back to the owner first.
 - Writing rules and then not following them in the same session.
+- Using the file as a diary: what was built, fixed or decided today. Rules go here; history
+  is in git.
+- Putting a module's rules in the root file. They go in that module's folder, with one line
+  in *Layout* pointing at them.
