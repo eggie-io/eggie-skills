@@ -18,8 +18,8 @@ services:
     working_dir: /app/storefront
     command: sh -c "npm install && npm run dev -- -H 0.0.0.0 -p 8000"
     environment:
-      MEDUSA_BACKEND_URL: http://backend.<project-id>.127-0-0-1.sslip.io:39080
-      NEXT_PUBLIC_MEDUSA_BACKEND_URL: http://backend.<project-id>.127-0-0-1.sslip.io:39080
+      MEDUSA_BACKEND_URL: http://backend:9000
+      NEXT_PUBLIC_MEDUSA_BACKEND_URL: <backend URL>
     volumes:
       - .:/app
       - store_modules:/app/storefront/node_modules
@@ -32,9 +32,9 @@ services:
     environment:
       DATABASE_URL: postgres://app:app@db:5432/app
       REDIS_URL: redis://redis:6379
-      STORE_CORS: http://<project-id>.127-0-0-1.sslip.io:39080
-      ADMIN_CORS: http://backend.<project-id>.127-0-0-1.sslip.io:39080
-      AUTH_CORS: http://<project-id>.127-0-0-1.sslip.io:39080,http://backend.<project-id>.127-0-0-1.sslip.io:39080
+      STORE_CORS: <project URL>
+      ADMIN_CORS: <backend URL>
+      AUTH_CORS: <project URL>,<backend URL>
       JWT_SECRET: change-me
       COOKIE_SECRET: change-me
     volumes:
@@ -58,7 +58,9 @@ volumes:
   back_modules:
   db_data:
 ```
-Replace `<project-id>` with the id `eggie up` prints (the folder name, lower-case).
+`<project URL>` and `<backend URL>` are the two addresses `eggie status` prints after the first
+`eggie up`. On the owner's computer an address can switch between `.local.eggie.space` and
+`.localhost`: list both forms, comma-separated, in the three CORS variables.
 
 ## .eggie/project.yml
 ```yaml
@@ -68,8 +70,7 @@ web:
   - service: backend
     port: 9000
 ```
-The first entry keeps the bare project host; the second gets the `backend.` prefix — that is
-why the URLs above are spelled that way.
+The first entry gets the project's own address; the second one's starts with `backend`.
 
 ## First run
 ```bash
@@ -78,7 +79,8 @@ docker compose run --rm -w /app backend npx create-medusa-app@latest backend --w
 docker compose run --rm backend npx medusa db:migrate
 docker compose run --rm backend npx medusa user -e owner@example.com -p <generate one>
 ```
-Admin at `http://backend.<project-id>.127-0-0-1.sslip.io:39080/app`. Write it down for the
+Then `eggie up`, put the addresses from `eggie status` into the compose file, and `eggie up`
+again; the shop shows errors until then. Admin at `<backend URL>/app`. Write it down for the
 owner. Payments: the Stripe provider module.
 Outside credentials (`STRIPE_API_KEY`, `STRIPE_WEBHOOK_SECRET`): run
 `eggie secret request STRIPE_API_KEY "Stripe dashboard > Developers > API keys"` (same for

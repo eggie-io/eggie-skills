@@ -60,6 +60,6 @@ Use the project's `dev` script with `-H 0.0.0.0`; read `.env.example` for `DATAB
 and `PAYLOAD_SECRET`.
 
 ## Gotchas
-- Same live-reload origin rule as `nextjs.md`: `allowedDevOrigins: ["*.127-0-0-1.sslip.io"]`.
+- Same live-reload origin rule as `nextjs.md`: `allowedDevOrigins: ["*.local.eggie.space"]`.
 - After changing a collection, Payload writes a migration in dev automatically; commit it.
 - Uploaded media lives in the `media` volume, not in git.

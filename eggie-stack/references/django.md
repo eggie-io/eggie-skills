@@ -59,11 +59,12 @@ Write the admin address (`<URL>/admin/`), user and password down for the owner.
 
 ## Existing project
 Keep `requirements.txt` (or install from `pyproject.toml` with `pip install -e .`). Read
-`settings.py` for the database it expects and the `ALLOWED_HOSTS`; the sslip host must be
-allowed or every request is a 400.
+`settings.py` for the database it expects and the `ALLOWED_HOSTS`; every host the
+project is opened at must be allowed or the request is a 400.
 
 ## Gotchas
-- `ALLOWED_HOSTS` must include the sslip host (`["*"]` in the VM is fine). A blank page with
+- `ALLOWED_HOSTS`: use `["*"]` in the VM. The project's address can change, so one fixed host
+  breaks later. A blank page with
   "DisallowedHost" in `eggie logs` is this.
 - `runserver 0.0.0.0:8000` — the address is mandatory.
 - Migrations are committed files; make them through compose
