@@ -18,7 +18,7 @@ services:
     working_dir: /app/storefront
     command: sh -c "npm install && npm run dev -- -H 0.0.0.0 -p 8000"
     environment:
-      MEDUSA_BACKEND_URL: <backend URL>
+      MEDUSA_BACKEND_URL: http://backend:9000
       NEXT_PUBLIC_MEDUSA_BACKEND_URL: <backend URL>
     volumes:
       - .:/app
@@ -58,7 +58,9 @@ volumes:
   back_modules:
   db_data:
 ```
-Replace `<project-id>` with the id `eggie up` prints (the folder name, lower-case).
+`<project URL>` and `<backend URL>` are the two addresses `eggie status` prints after the first
+`eggie up`. On the owner's computer an address can switch between `.local.eggie.space` and
+`.localhost`: list both forms, comma-separated, in the three CORS variables.
 
 ## .eggie/project.yml
 ```yaml
@@ -68,8 +70,7 @@ web:
   - service: backend
     port: 9000
 ```
-The first entry keeps the bare project host; the second gets the `backend.` prefix — that is
-why the URLs above are spelled that way.
+The first entry gets the project's own address; the second one's starts with `backend--`.
 
 ## First run
 ```bash
@@ -78,7 +79,8 @@ docker compose run --rm -w /app backend npx create-medusa-app@latest backend --w
 docker compose run --rm backend npx medusa db:migrate
 docker compose run --rm backend npx medusa user -e owner@example.com -p <generate one>
 ```
-Admin at `<backend URL>/app`. Write it down for the
+Then `eggie up`, put the addresses from `eggie status` into the compose file, and `eggie up`
+again; the shop shows errors until then. Admin at `<backend URL>/app`. Write it down for the
 owner. Payments: the Stripe provider module.
 Outside credentials (`STRIPE_API_KEY`, `STRIPE_WEBHOOK_SECRET`): run
 `eggie secret request STRIPE_API_KEY "Stripe dashboard > Developers > API keys"` (same for
@@ -90,8 +92,6 @@ Two folders usually exist already; keep their names in `working_dir` and read ea
 `.env.template`.
 
 ## Gotchas
-- `<project URL>` and `<backend URL>` are the two addresses `eggie status` prints for the
-  project; the backend's starts with `backend--`. Fill them in, then `eggie up` again.
 - Every CORS variable must name the exact URL the browser uses, port included; a storefront
   that loads but shows no products is CORS.
 - Medusa's dev server takes a minute to start the first time; poll the backend's `/health`.

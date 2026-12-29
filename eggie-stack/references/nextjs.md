@@ -65,7 +65,8 @@ the variables it expects: settings go in `.env`, outside credentials via
 ## Gotchas
 - The page is opened through the project's address (`eggie status`), not `localhost`. Next's
   dev server blocks its live-reload assets from other origins unless `next.config.ts` has
-  `allowedDevOrigins` with that host, without the port. Symptom: the page renders but never reloads,
+  `allowedDevOrigins: ["*.local.eggie.space"]` (no port; `.localhost` is always allowed; in a
+  cloud kitchen, that project's host). Symptom: the page renders but never reloads,
   and the console shows a blocked `/_next/` request.
 - `-H 0.0.0.0` is mandatory.
 - Prisma's generated client is inside `node_modules`; after a schema change run
