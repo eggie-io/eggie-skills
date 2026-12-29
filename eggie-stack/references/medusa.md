@@ -18,8 +18,8 @@ services:
     working_dir: /app/storefront
     command: sh -c "npm install && npm run dev -- -H 0.0.0.0 -p 8000"
     environment:
-      MEDUSA_BACKEND_URL: http://backend.<project-id>.127-0-0-1.sslip.io:39080
-      NEXT_PUBLIC_MEDUSA_BACKEND_URL: http://backend.<project-id>.127-0-0-1.sslip.io:39080
+      MEDUSA_BACKEND_URL: <backend URL>
+      NEXT_PUBLIC_MEDUSA_BACKEND_URL: <backend URL>
     volumes:
       - .:/app
       - store_modules:/app/storefront/node_modules
@@ -32,9 +32,9 @@ services:
     environment:
       DATABASE_URL: postgres://app:app@db:5432/app
       REDIS_URL: redis://redis:6379
-      STORE_CORS: http://<project-id>.127-0-0-1.sslip.io:39080
-      ADMIN_CORS: http://backend.<project-id>.127-0-0-1.sslip.io:39080
-      AUTH_CORS: http://<project-id>.127-0-0-1.sslip.io:39080,http://backend.<project-id>.127-0-0-1.sslip.io:39080
+      STORE_CORS: <project URL>
+      ADMIN_CORS: <backend URL>
+      AUTH_CORS: <project URL>,<backend URL>
       JWT_SECRET: change-me
       COOKIE_SECRET: change-me
     volumes:
@@ -78,7 +78,7 @@ docker compose run --rm -w /app backend npx create-medusa-app@latest backend --w
 docker compose run --rm backend npx medusa db:migrate
 docker compose run --rm backend npx medusa user -e owner@example.com -p <generate one>
 ```
-Admin at `http://backend.<project-id>.127-0-0-1.sslip.io:39080/app`. Write it down for the
+Admin at `<backend URL>/app`. Write it down for the
 owner. Payments: the Stripe provider module.
 Outside credentials (`STRIPE_API_KEY`, `STRIPE_WEBHOOK_SECRET`): run
 `eggie secret request STRIPE_API_KEY "Stripe dashboard > Developers > API keys"` (same for
@@ -90,6 +90,8 @@ Two folders usually exist already; keep their names in `working_dir` and read ea
 `.env.template`.
 
 ## Gotchas
+- `<project URL>` and `<backend URL>` are the two addresses `eggie status` prints for the
+  project; the backend's starts with `backend--`. Fill them in, then `eggie up` again.
 - Every CORS variable must name the exact URL the browser uses, port included; a storefront
   that loads but shows no products is CORS.
 - Medusa's dev server takes a minute to start the first time; poll the backend's `/health`.

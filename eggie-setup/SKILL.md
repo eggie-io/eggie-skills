@@ -106,7 +106,7 @@ Every compose file, written by you or adapted from a recipe, follows this; the r
       port: 3000
   ```
   With several web services, the first keeps the bare project address and the others get a
-  `<service>.` prefix.
+  `<service>--` prefix.
 - The source is mounted into the container and a development server reloads on change, so
   edits show when the owner refreshes.
 - Data lives in a named volume (SQLite file or a database service), never in the source tree.
