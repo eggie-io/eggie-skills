@@ -70,7 +70,7 @@ web:
   - service: backend
     port: 9000
 ```
-The first entry gets the project's own address; the second one's starts with `backend--`.
+The first entry gets the project's own address; the second one's starts with `backend`.
 
 ## First run
 ```bash
